@@ -1,0 +1,15 @@
+<div id="detail"></div>
+
+<script src="data.js"></script>
+<script>
+const id = localStorage.getItem("detail");
+const product = products.find(p => p.id == id);
+
+document.getElementById("detail").innerHTML = `
+  <img src="${product.image}">
+  <h2>${product.name}</h2>
+  <p>${product.desc}</p>
+  <p>Rp ${product.price}</p>
+  <button onclick="addToCart(${product.id})">Add to Cart</button>
+`;
+</script>

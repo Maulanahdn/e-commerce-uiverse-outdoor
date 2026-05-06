@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Universe Outdoor</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <h1>🌌 Universe Outdoor</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="cart.html">Cart</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Explore The Wild</h2>
+    <p>Perlengkapan camping terbaik untuk petualanganmu</p>
+    <button onclick="window.location.href='shop.html'">
+      Shop Now
+    </button>
+  </div>
+</section>
+
+
+<!-- Produk -->
+<section class="container">
+  <h2>Produk Populer</h2>
+  <div class="product-grid" id="home-products"></div>
+</section>
+
+<!-- Script -->
+<script src="data.js"></script>
+<script>
+const home = document.getElementById("home-products");
+
+products.slice(0,3).forEach(p => {
+  home.innerHTML += `
+    <div class="card">
+      <img src="${p.image}">
+      <h3>${p.name}</h3>
+      <p>Rp ${p.price}</p>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>

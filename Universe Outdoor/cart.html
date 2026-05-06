@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart - Universe Outdoor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <h1>🌌 Universe Outdoor</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<!-- CONTENT -->
+<div class="container">
+  <h2>Keranjang Belanja</h2>
+  <div id="cart"></div>
+</div>
+
+<script src="data.js"></script>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let html = "";
+let total = 0;
+
+if(cart.length === 0){
+  html = "<p>Keranjang kosong 😢</p>";
+} else {
+  cart.forEach(id => {
+    let p = products.find(x => x.id == id);
+    total += p.price;
+
+    html += `
+      <div class="cart-item">
+        <img src="${p.image}">
+        <div>
+          <h3>${p.name}</h3>
+          <p>Rp ${p.price}</p>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `
+    <div class="cart-summary">
+      <h2>Total: Rp ${total}</h2>
+      <button class="checkout-btn" onclick="checkout()">
+        Checkout
+      </button>
+    </div>
+  `;
+}
+
+document.getElementById("cart").innerHTML = html;
+
+function checkout(){
+  alert("Checkout berhasil (simulasi)");
+  localStorage.removeItem("cart");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

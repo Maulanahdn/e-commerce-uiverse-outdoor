@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shop - Universe Outdoor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <h1>🌌 Universe Outdoor</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="cart.html">Cart</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<!-- CONTENT -->
+<div class="container">
+  <h2>Produk Kami</h2>
+  <div class="product-grid" id="product-list"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<script>
+const list = document.getElementById("product-list");
+
+products.forEach(p => {
+  list.innerHTML += `
+    <div class="card">
+      <img src="${p.image}">
+      <h3>${p.name}</h3>
+      <p>Rp ${p.price}</p>
+
+      <div class="btn-group">
+        <button onclick="addToCart(${p.id})">🛒</button>
+        <button onclick="viewDetail(${p.id})">Detail</button>
+      </div>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>

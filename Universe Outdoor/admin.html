@@ -1,0 +1,21 @@
+<h2>Admin Panel</h2>
+<input id="name" placeholder="Nama Produk">
+<input id="price" placeholder="Harga">
+<button onclick="addProduct()">Tambah</button>
+
+<script src="data.js"></script>
+<script>
+function addProduct(){
+  let name = document.getElementById("name").value;
+  let price = document.getElementById("price").value;
+
+  products.push({
+    id: products.length + 1,
+    name,
+    price,
+    image: "https://via.placeholder.com/200"
+  });
+
+  alert("Produk ditambah (dummy)");
+}
+</script>
